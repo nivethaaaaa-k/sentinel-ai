@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelAI | Next-Gen Synthetic Media & Threat Intelligence</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 Grid & Utilities -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap-grid.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+    <!-- Navbar -->
+    <header class="app-header">
+        <div class="nav-container">
+            <div class="brand" onclick="navigateTo('landing')">
+                <div class="logo-wrapper">
+                    <i class="fa-solid fa-shield-halved logo-icon"></i>
+                    <div class="logo-pulse"></div>
+                </div>
+                <span class="brand-name">Sentinel<span class="accent-text">AI</span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#landing" class="nav-link active" data-page="landing"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#dashboard" class="nav-link" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#audio" class="nav-link" data-page="audio"><i class="fa-solid fa-wave-square"></i> Audio Analysis</a>
+                <a href="#text" class="nav-link" data-page="text"><i class="fa-solid fa-file-shield"></i> Text Threat Engine</a>
+                <a href="#history" class="nav-link" data-page="history"><i class="fa-solid fa-clock-rotate-left"></i> Scan Logs</a>
+                <a href="#about" class="nav-link" data-page="about"><i class="fa-solid fa-circle-info"></i> System Info</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme (Cyber Dark / Light)">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="Analyst Profile" class="profile-avatar">
+                    <div class="profile-info">
+                        <span class="profile-name">SecOps Agent</span>
+                        <span class="profile-status"><span class="status-dot"></span> Active Session</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- MAIN VIEW CONTAINER (SPA Pages) -->
+    <main class="main-content">
+
+        <!-- PAGE 1: LANDING PAGE -->
+        <section id="landing-page" class="page-section active">
+            <div class="hero-section">
+                <div class="hero-grid container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-lg-7">
+                            <div class="hero-content">
+                                <div class="badge-cyber">
+                                    <i class="fa-solid fa-bolt"></i> Enterprise Synthetic Threat Defense v4.2
+                                </div>
+                                <h1 class="hero-title">Defend Against <span class="gradient-text">Deepfake Audio</span> & Malicious Text</h1>
+                                <p class="hero-subtitle">
+                                    Real-time deep learning security engine engineered to detect neural voice clones, synthetic speech manipulation, phishing lures, and zero-day social engineering vectors.
+                                </p>
+                                <div class="hero-actions">
+                                    <button class="btn btn-primary" onclick="navigateTo('audio')">
+                                        <i class="fa-solid fa-microphone-lines"></i> Analyze Deepfake Audio
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="navigateTo('text')">
+                                        <i class="fa-solid fa-align-left"></i> Inspect Text Threat
+                                    </button>
+                                </div>
+                                <div class="hero-trust">
+                                    <span>TRUSTED BY SECOPS TEAMS WORLDWIDE</span>
+                                    <div class="trust-icons">
+                                        <i class="fa-solid fa-building-shield"></i>
+                                        <i class="fa-solid fa-server"></i>
+                                        <i class="fa-solid fa-network-wired"></i>
+                                        <i class="fa-solid fa-user-shield"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="hero-visual">
+                                <div class="cyber-orb-container">
+                                    <div class="cyber-orb"></div>
+                                    <div class="orb-ring ring-1"></div>
+                                    <div class="orb-ring ring-2"></div>
+                                    <div class="orb-card card-top">
+                                        <i class="fa-solid fa-shield-virus text-danger"></i>
+                                        <div>
+                                            <strong>Voice Clone Intercepted</strong>
+                                            <p>Cloned Specimen - 98.4% Confidence</p>
+                                        </div>
+                                    </div>
+                                    <div class="orb-card card-bottom">
+                                        <i class="fa-solid fa-check-double text-success"></i>
+                                        <div>
+                                            <strong>Zero Phishing Found</strong>
+                                            <p>Text Payload Clean</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <h2>Advanced AI Inspection Capabilities</h2>
+                    <p>Designed for Security Operations, Forensics, and Enterprise Threat Visuals</p>
+                </div>
+
+                <div class="grid-4">
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-wave-square"></i></div>
+                        <h3>AI Audio Forensic</h3>
+                        <p>Spectral feature breakdown and acoustic phase analysis engineered to uncover neural voice clone artifacts.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-filter-circle-dollar"></i></div>
+                        <h3>Spam & Phishing AI</h3>
+                        <p>Deep NLP Transformer models trained to highlight deceptive context, malicious links, and urgency levers.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h3>Real-time Risk Scoring</h3>
+                        <p>Aggregated threat telemetry outputting granular risk matrices, confidence bands, and threat categorizations.</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+                        <h3>Privacy-First Vault</h3>
+                        <p>Strict zero-retention data pipeline options with encrypted ephemeral stream processing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Stats Banner -->
+            <div class="section-container">
+                <div class="glass-card metrics-banner">
+                    <div class="metric-item">
+                        <span class="metric-number" data-target="148520">0</span>
+                        <span class="metric-label">Audio Scans Executed</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number" data-target="99.4">0</span><span class="metric-unit">%</span>
+                        <span class="metric-label">Clone Detection Precision</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number" data-target="2840">0</span>
+                        <span class="metric-label">Malicious Payloads Blocked</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-number" data-target="42">0</span><span class="metric-unit">ms</span>
+                        <span class="metric-label">Avg Inspection Latency</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: AUDIO ANALYSIS PAGE -->
+        <section id="audio-page" class="page-section">
+            <div class="page-header">
+                <div>
+                    <h2>Deepfake Audio Forensic Engine</h2>
+                    <p>Upload audio samples to inspect neural voice cloning, synthetic voice generation, and acoustic anomalies.</p>
+                </div>
+                <div class="badge-status"><i class="fa-solid fa-circle text-success"></i> Acoustic Model v3.8 Active</div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-cloud-arrow-up"></i> Audio Payload Upload</h3>
+                            <span class="subtext">Supported: WAV, MP3, FLAC (Max 25MB)</span>
+                        </div>
+
+                        <!-- Drag and Drop Box -->
+                        <div class="drop-zone" id="audioDropZone">
+                            <i class="fa-solid fa-file-audio drop-icon"></i>
+                            <p class="drop-title">Drag & drop audio file here</p>
+                            <span class="drop-sub">or click to browse local filesystem</span>
+                            <input type="file" id="audioFileInput" accept=".wav,.mp3,.flac" hidden>
+                            
+                            <div class="drop-zone-footer">
+                                <button class="btn btn-sm btn-outline" id="micBtn">
+                                    <i class="fa-solid fa-microphone"></i> Record Live Audio
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Selected File Preview -->
+                        <div class="file-preview-card hidden" id="audioFilePreview">
+                            <div class="file-info">
+                                <i class="fa-solid fa-file-waveform text-accent"></i>
+                                <div>
+                                    <span id="previewFileName">sample_voice.wav</span>
+                                    <small id="previewFileSize">3.4 MB</small>
+                                </div>
+                            </div>
+                            <button class="btn-icon" id="removeAudioFile"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+
+                        <button class="btn btn-primary w-100 mt-3" id="startAudioScanBtn" disabled>
+                            <i class="fa-solid fa-microscope"></i> Run Neural Audio Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <!-- Loading State View -->
+                    <div class="glass-card loading-card hidden" id="audioLoadingState">
+                        <div class="loading-spinner"></div>
+                        <h4 id="loadingStepText">Uploading Audio Payload...</h4>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-fill" id="loadingProgressBar" style="width: 15%;"></div>
+                        </div>
+                        <p class="loading-subtext">SentinelAI Acoustic Transformer Model evaluating 128 mel-spectrogram frequencies...</p>
+                    </div>
+
+                    <!-- Placeholder View before scan -->
+                    <div class="glass-card empty-state-card" id="audioEmptyState">
+                        <i class="fa-solid fa-chart-radar empty-icon"></i>
+                        <h4>Forensic Report Pending</h4>
+                        <p>Upload an audio file on the left to initialize spectral synthesis and synthetic artifact detection.</p>
+                    </div>
+
+                    <!-- Scan Results View -->
+                    <div class="glass-card result-card hidden" id="audioResultCard">
+                        <div class="card-header border-bottom pb-2">
+                            <h3><i class="fa-solid fa-square-poll-vertical"></i> Forensic Inspection Report</h3>
+                            <span class="timestamp" id="audioReportTimestamp">Just now</span>
+                        </div>
+
+                        <div class="result-summary-grid">
+                            <div class="summary-box">
+                                <span class="label">Prediction</span>
+                                <span class="value-badge danger" id="audioResultPrediction">SYNTHETIC / DEEPFAKE</span>
+                            </div>
+                            <div class="summary-box">
+                                <span class="label">Risk Level</span>
+                                <span class="value-badge danger" id="audioResultRiskLevel">CRITICAL</span>
+                            </div>
+                            <div class="summary-box">
+                                <span class="label">Audio Duration</span>
+                                <span class="val" id="audioResultDuration">00:14.2s</span>
+                            </div>
+                            <div class="summary-box">
+                                <span class="label">Model Architecture</span>
+                                <span class="val" id="audioResultModel">AcousticFormer-v4</span>
+                            </div>
+                        </div>
+
+                        <!-- Gauge and Progress Section -->
+                        <div class="gauge-section">
+                            <div class="gauge-container">
+                                <h4>Synthetic Probability Gauge</h4>
+                                <div class="gauge-body">
+                                    <div class="gauge-fill" id="gaugeFill" style="transform: rotate(0.4turn);"></div>
+                                    <div class="gauge-cover" id="gaugeScoreText">88.5%</div>
+                                </div>
+                                <span class="gauge-label">Deepfake Probability Score</span>
+                            </div>
+                            <div class="prob-breakdown">
+                                <div class="prob-row">
+                                    <span>AI Synthetic Neural Probability</span>
+                                    <strong class="text-danger" id="aiProbPercent">88.5%</strong>
+                                </div>
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-fill bg-danger" id="aiProbBar" style="width: 88.5%;"></div>
+                                </div>
+
+                                <div class="prob-row mt-3">
+                                    <span>Human Organic Acoustic Probability</span>
+                                    <strong class="text-success" id="humanProbPercent">11.5%</strong>
+                                </div>
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-fill bg-success" id="humanProbBar" style="width: 11.5%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Waveform Inspector Visualizer -->
+                        <div class="waveform-container mt-4">
+                            <h4>Spectrogram & Acoustic Waveform Telemetry</h4>
+                            <div class="waveform-visualizer" id="waveformVisualizer">
+                                <!-- Bars rendered dynamically via JS -->
+                            </div>
+                            <div class="waveform-time">
+                                <span>0.0s</span>
+                                <span>0.5s</span>
+                                <span>1.0s</span>
+                                <span>1.5s</span>
+                                <span>End</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: TEXT ANALYSIS PAGE -->
+        <section id="text-page" class="page-section">
+            <div class="page-header">
+                <div>
+                    <h2>NLP Phishing & Malicious Text Engine</h2>
+                    <p>Scrutinize emails, SMS, security notices, and messages for deception vectors and zero-day phishing.</p>
+                </div>
+                <div class="badge-status"><i class="fa-solid fa-circle text-success"></i> NLP Model v2.9 Active</div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-pen-clip"></i> Text Payload Inspector</h3>
+                            <div class="char-count"><span id="charCount">0</span> / 5000 chars</div>
+                        </div>
+
+                        <div class="text-input-wrapper">
+                            <textarea id="textPayloadInput" placeholder="Paste suspicious email text, SMS message, or communications prompt here..." maxlength="5000"></textarea>
+                        </div>
+
+                        <div class="text-actions-bar">
+                            <button class="btn btn-outline btn-sm" id="pasteBtn"><i class="fa-solid fa-paste"></i> Paste Clipboard</button>
+                            <button class="btn btn-outline btn-sm" id="clearTextBtn"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                            <button class="btn btn-outline btn-sm" id="sampleTextBtn"><i class="fa-solid fa-vial"></i> Insert Phishing Sample</button>
+                        </div>
+
+                        <button class="btn btn-primary w-100 mt-3" id="startTextScanBtn">
+                            <i class="fa-solid fa-shield-cat"></i> Execute Text Threat Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <!-- Text Loading View -->
+                    <div class="glass-card loading-card hidden" id="textLoadingState">
+                        <div class="loading-spinner"></div>
+                        <h4 id="textLoadingStepText">Parsing Tokens...</h4>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-fill" id="textProgressBar" style="width: 20%;"></div>
+                        </div>
+                        <p class="loading-subtext">Evaluating semantic urgency, malicious URL structures, and social engineering intent...</p>
+                    </div>
+
+                    <!-- Placeholder View -->
+                    <div class="glass-card empty-state-card" id="textEmptyState">
+                        <i class="fa-solid fa-file-circle-exclamation empty-icon"></i>
+                        <h4>Analysis Payload Required</h4>
+                        <p>Provide text or click "Insert Phishing Sample" to run threat analysis and term highlighted forensic inspection.</p>
+                    </div>
+
+                    <!-- Text Results View -->
+                    <div class="glass-card result-card hidden" id="textResultCard">
+                        <div class="card-header border-bottom pb-2">
+                            <h3><i class="fa-solid fa-shield-halved"></i> Threat Classification Result</h3>
+                            <span class="value-badge danger" id="textRiskBadge">PHISHING DETECTED</span>
+                        </div>
+
+                        <div class="result-summary-grid">
+                            <div class="summary-box">
+                                <span class="label">Confidence Score</span>
+                                <span class="val text-danger" id="textConfidenceScore">96.8%</span>
+                            </div>
+                            <div class="summary-box">
+                                <span class="label">Threat Category</span>
+                                <span class="val text-warning" id="textCategory">Credential Harvesting</span>
+                            </div>
+                            <div class="summary-box">
+                                <span class="label">Risk Index</span>
+                                <span class="val text-danger" id="textRiskIndex">CRITICAL (9.2/10)</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <div class="prob-row">
+                                <span>Malicious Threat Probability</span>
+                                <strong class="text-danger" id="textProbValue">96.8%</strong>
+                            </div>
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-fill bg-danger" id="textProbBar" style="width: 96.8%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Suspicious Words Highlighter Box -->
+                        <div class="highlight-box-wrapper mt-3">
+                            <h4><i class="fa-solid fa-eye"></i> Highlighted Suspicious Words / Vectors</h4>
+                            <div class="highlight-content" id="highlightedTextOutput">
+                                <!-- Highlighted content rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Explanatory Analysis Box -->
+                        <div class="explanation-box mt-3">
+                            <h4><i class="fa-solid fa-triangle-exclamation"></i> Threat Vectors Identified</h4>
+                            <ul id="textThreatExplanations">
+                                <li>Urgent action pressure detected ("Immediate Account Termination").</li>
+                                <li>Credential harvesting attempt link pointing to non-official domain.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: SCAN HISTORY PAGE -->
+        <section id="history-page" class="page-section">
+            <div class="page-header">
+                <div>
+                    <h2>Centralized Threat Inspection Audit Logs</h2>
+                    <p>Searchable real-time database of historical audio and text security scans.</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="exportLogsBtn"><i class="fa-solid fa-download"></i> Export JSON Log</button>
+            </div>
+
+            <div class="glass-card">
+                <!-- Filters and Search Bar -->
+                <div class="table-toolbar">
+                    <div class="search-input-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="logSearchInput" placeholder="Search by File Name, Prediction, Category...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="typeFilter">
+                            <option value="ALL">All Types (Audio & Text)</option>
+                            <option value="Audio">Audio Scans Only</option>
+                            <option value="Text">Text Scans Only</option>
+                        </select>
+                        <select id="riskFilter">
+                            <option value="ALL">All Risk Levels</option>
+                            <option value="HIGH">High / Critical</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="LOW">Low / Clean</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- History Table -->
+                <div class="table-responsive">
+                    <table class="cyber-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Scan Date & Time</th>
+                                <th>Target / File Specimen</th>
+                                <th>Type</th>
+                                <th>AI Prediction</th>
+                                <th>Confidence</th>
+                                <th>Risk Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="table-pagination">
+                    <span id="paginationInfo">Showing 1 to 5 of 12 records</span>
+                    <div class="pagination-buttons">
+                        <button class="btn-icon" id="prevPageBtn" disabled><i class="fa-solid fa-chevron-left"></i></button>
+                        <span class="current-page-badge" id="currentPageNum">1</span>
+                        <button class="btn-icon" id="nextPageBtn"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: DASHBOARD PAGE -->
+        <section id="dashboard-page" class="page-section">
+            <div class="page-header">
+                <div>
+                    <h2>SecOps Executive Analytics Dashboard</h2>
+                    <p>Live cyber threat metrics, telemetry feeds, and synthetic deepfake outbreak trends.</p>
+                </div>
+                <div class="badge-status pulse-badge"><i class="fa-solid fa-broadcast-tower"></i> Live Telemetry Syncing</div>
+            </div>
+
+            <!-- Dashboard Metric Cards -->
+            <div class="grid-4 mb-4">
+                <div class="glass-card metric-card">
+                    <div class="metric-icon primary"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="metric-info">
+                        <span class="label">Total System Scans</span>
+                        <h3 class="value" id="dashTotalScans">1,284</h3>
+                        <span class="trend positive"><i class="fa-solid fa-arrow-up"></i> +14.2% this week</span>
+                    </div>
+                </div>
+                <div class="glass-card metric-card">
+                    <div class="metric-icon success"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="metric-info">
+                        <span class="label">Verified Clean Files</span>
+                        <h3 class="value" id="dashSafeFiles">912</h3>
+                        <span class="trend neutral">71.0% Clean Ratio</span>
+                    </div>
+                </div>
+                <div class="glass-card metric-card">
+                    <div class="metric-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="metric-info">
+                        <span class="label">Threats Intercepted</span>
+                        <h3 class="value" id="dashThreatsDetected">372</h3>
+                        <span class="trend negative"><i class="fa-solid fa-arrow-up"></i> +8.1% Spike</span>
+                    </div>
+                </div>
+                <div class="glass-card metric-card">
+                    <div class="metric-icon warning"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="metric-info">
+                        <span class="label">Avg AI Model Confidence</span>
+                        <h3 class="value" id="dashAvgConfidence">97.4%</h3>
+                        <span class="trend positive"><i class="fa-solid fa-check"></i> High Precision</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="glass-card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-line"></i> Daily Scan Telemetry (Last 7 Days)</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="lineChartDailyScans"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="glass-card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Threat Distribution Ratio</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="pieChartThreats"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-bar"></i> Intercepted Threat Categories</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="barChartCategories"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Real-time Activity Timeline</h3>
+                        </div>
+                        <div class="activity-timeline" id="recentActivityTimeline">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: ABOUT PAGE -->
+        <section id="about-page" class="page-section">
+            <div class="page-header text-center flex-column">
+                <h2>Architected for Next-Gen Synthetic Cyber Defense</h2>
+                <p class="max-w-600">SentinelAI combines deep acoustic feature extraction with advanced transformer NLP models to safeguard enterprises against synthetic deception vectors.</p>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="glass-card h-100">
+                        <h3><i class="fa-solid fa-bullseye text-accent"></i> Core Mission</h3>
+                        <p class="mt-2 text-secondary">
+                            As neural generative speech and LLM-powered social engineering advance, legacy signature security tools fail to keep pace. SentinelAI delivers real-time zero-trust analysis to identify synthetic audio clones, identity impersonation, and deceptive communications before compromise occurs.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card h-100">
+                        <h3><i class="fa-solid fa-microchip text-accent"></i> Technical Stack & Architecture</h3>
+                        <p class="mt-2 text-secondary">
+                            Engineered with modular REST API readiness. Front-end powered by vanilla HTML5/CSS3/JS with glassmorphic hardware-accelerated layouts, integrated with Chart.js for high-frequency telemetry visual analytics.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Models Breakdown -->
+            <div class="glass-card mt-4">
+                <h3><i class="fa-solid fa-brain text-accent"></i> Active AI Models & Forensics Pipeline</h3>
+                <div class="row g-4 mt-1">
+                    <div class="col-md-4">
+                        <div class="inner-feature-box">
+                            <h4>AcousticFormer-v4</h4>
+                            <p>Deep Spectrogram CNN + Transformer model trained on over 50,000 hours of synthetic neural speech and human voice recordings.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="inner-feature-box">
+                            <h4>SentinelNLP-v2</h4>
+                            <p>Fine-tuned LLM classifier designed for detecting credential phishing, financial wire fraud levers, and spoofed headers.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="inner-feature-box">
+                            <h4>PhaseSpectrum-X</h4>
+                            <p>Acoustic phase analysis engine that detects high-frequency artifacts left by real-time voice conversion algorithms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section Placeholder -->
+            <div class="section-container mt-5">
+                <div class="section-header text-center">
+                    <h2>SentinelAI Engineering & Security Research Team</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="glass-card team-card text-center">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="Team Lead" class="team-avatar">
+                        <h4>Dr. Elena Vance</h4>
+                        <span class="role text-accent">Chief AI Security Architect</span>
+                        <p>Former Lead Audio AI Researcher specializing in synthetic neural voice analysis.</p>
+                    </div>
+                    <div class="glass-card team-card text-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200" alt="Engineer" class="team-avatar">
+                        <h4>Marcus Thorne</h4>
+                        <span class="role text-accent">Principal SecOps Engineer</span>
+                        <p>Specialist in threat intelligence telemetry and high-throughput API design.</p>
+                    </div>
+                    <div class="glass-card team-card text-center">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200" alt="Threat Analyst" class="team-avatar">
+                        <h4>Aisha Patel</h4>
+                        <span class="role text-accent">Lead NLP Cyber Forensic Specialist</span>
+                        <p>Focuses on zero-day social engineering vectors and financial phishing lures.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="brand-name"><i class="fa-solid fa-shield-halved text-accent"></i> Sentinel<span class="accent-text">AI</span></span>
+                <p>Enterprise AI Defense against Synthetic Media & Phishing Vectors</p>
+            </div>
+            <div class="footer-links">
+                <a href="#landing" onclick="navigateTo('landing')">Home</a>
+                <a href="#dashboard" onclick="navigateTo('dashboard')">Dashboard</a>
+                <a href="#audio" onclick="navigateTo('audio')">Audio Inspection</a>
+                <a href="#text" onclick="navigateTo('text')">Text Inspection</a>
+                <a href="#history" onclick="navigateTo('history')">Audit Logs</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 SentinelAI Inc. Enterprise Cybersecurity Division. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
